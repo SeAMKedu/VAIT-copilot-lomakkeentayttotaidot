@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "template_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "defaults": {
+    "font_color": "00B050"
+  },
+  "changes": [
+    {
+      "key": "yrityksen-nimi",
+      "selector": {
+        "part": "word/document.xml",
+        "uid": "000000000000000000000000"
+      },
+      "action": "set_text",
+      "value": "Esimerkki Oy",
+      "expected_text": ""
+    },
+    {
+      "key": "vastuu",
+      "selector": {
+        "part": "word/document.xml",
+        "tag": "vastuu"
+      },
+      "action": "select",
+      "value": "Palveluntarjoaja",
+      "expected_text": "Valitse"
+    },
+    {
+      "key": "alv",
+      "selector": {
+        "part": "word/document.xml",
+        "tag": "alv"
+      },
+      "action": "set_checkbox",
+      "value": true,
+      "expected_text": "☐"
+    }
+  ]
+}

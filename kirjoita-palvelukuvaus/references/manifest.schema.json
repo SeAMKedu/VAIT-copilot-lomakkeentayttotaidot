@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DOCX Form Engine manifest 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document",
+    "changes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_sha256"
+      ],
+      "properties": {
+        "template_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "font_color": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{6}$",
+          "default": "00B050"
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "selector",
+          "action",
+          "value",
+          "expected_text"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selector": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "part"
+            ],
+            "properties": {
+              "part": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "legacy_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "context": {
+                "type": "string"
+              },
+              "target_uid": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{24}$"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "uid"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "title"
+                ]
+              },
+              {
+                "required": [
+                  "id"
+                ]
+              },
+              {
+                "required": [
+                  "legacy_name"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "context"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "target_uid"
+                  ]
+                }
+              }
+            ]
+          },
+          "action": {
+            "enum": [
+              "set_text",
+              "replace_text",
+              "select",
+              "set_checkbox"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "expected_text": {
+            "type": "string"
+          },
+          "old_text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "set_checkbox"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "replace_text"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "old_text"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "old_text"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
