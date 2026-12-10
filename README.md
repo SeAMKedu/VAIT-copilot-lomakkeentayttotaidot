@@ -4,7 +4,7 @@
 
 # VAIT – Palvelukuvauksen täyttäminen Copilot-agentilla
 
-Seitsemän Microsoft Copilot -agentin taitoa ja Python-työkalut, joilla sopimusaineistosta laaditaan talous- ja palkkahallinnon palvelukuvausluonnos Wordiin. Kokonaisuus kehitettiin SEAMKin vAI:lla tuottavuutta? -hankkeen pilotissa yhdessä Priima Yrityslaskennan kanssa.
+Seitsemän Microsoft Copilot -agentin taitoa ja Python-työkalut, joilla sopimusaineistosta laaditaan talous- ja palkkahallinnon palvelukuvausluonnos Wordiin. Kokonaisuus kehitettiin SEAMKin vAI:lla tuottavuutta? -hankkeen tuottavuuspilotissa.
 
 ## Sisällysluettelo
 
@@ -18,7 +18,7 @@ Seitsemän Microsoft Copilot -agentin taitoa ja Python-työkalut, joilla sopimus
 
 ## Teknologiapilotti
 
-Priima Yrityslaskennan pilotissa kokeiltiin, miten Microsoft Copilot -agentti voi siirtää asiakkaan sopimuksesta ja liitteistä löytyvät tiedot olemassa olevaan talous- ja palkkahallinnon Word-lomakkeeseen. Pilotti kuuluu hankkeen työpakettiin 2 (Tuottavuuspilotit). [Pilotin raportti (PDF)](https://projektit.seamk.fi/app/uploads/2026/11/Priima-Pilotin-raportti.pdf)
+Tuottavuuspilotissa kokeiltiin, miten Microsoft Copilot -agentti voi siirtää asiakkaan sopimuksesta ja liitteistä löytyvät tiedot olemassa olevaan talous- ja palkkahallinnon Word-lomakkeeseen. Pilotti kuuluu hankkeen työpakettiin 2 (Tuottavuuspilotit). [Pilotin raportti (PDF)](https://projektit.seamk.fi/app/uploads/2026/11/Priima-Pilotin-raportti.pdf)
 
 ## Hanketiedot
 
